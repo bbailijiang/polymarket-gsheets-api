@@ -5,25 +5,27 @@ from urllib.parse import urlparse
 import requests
 import gspread
 
-
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-# Paste your Google Sheet ID here.
 SPREADSHEET_ID = "1XPU1S78jp7WRdtaZPGpAHjaj0iniJivzzqgT6lpzEds"
-
-# Name of the tab inside your Google Sheet.
-WORKSHEET_NAME = "Polymarket"
+GOOGLE_CREDENTIALS_FILE = "service_account.json"
 
 # Put one or more Polymarket event URLs here.
 POLYMARKET_EVENTS = [
-    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games"
+    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games" 
+    # add more urls later, like la liga, bundesliga, etc.
 ]
 
-# Location of your Google service-account credentials.
-GOOGLE_CREDENTIALS_FILE = "service_account.json"
-
+# all leagues/competitions and their corresponding country/GSheet tab
+# add more later, including Champions League, Europa League, World Cup, etc.
+LEAGUE_TABS = {
+    "epl": "England",
+    "laliga": "Spain",
+    "serie-a": "Italy",
+    "bundesliga": "Germany"
+}
 
 # ============================================================
 # POLYMARKET
@@ -62,10 +64,6 @@ def get_slug(event_url):
 
 
 def get_event(event_url):
-    """
-    Retrieve event information from Polymarket's Gamma API.
-    """
-
     slug = get_slug(event_url)
 
     response = requests.get(
@@ -181,15 +179,6 @@ def parse_json_field(value):
 
 
 def get_buy_price(token_id):
-    """
-    Get the current BUY price for an outcome token.
-
-    Polymarket returns prices as numbers between 0 and 1.
-
-    Example:
-        0.36 means $0.36 per share.
-    """
-
     response = requests.get(
         f"{CLOB_API}/price",
         params={
@@ -211,26 +200,37 @@ def get_buy_price(token_id):
     return float(price)
 
 
+
 def get_polymarket_data(event):
 
     event_title = event.get("title", "Unknown event")
 
-    event_url = (
-        f"https://polymarket.com/event/{event.get('slug')}"
-    )
+    # Separate the home and away teams.
+    teams = event_title.split(" vs. ")
 
-    rows = []
+    if len(teams) != 2:
+        print(f"Could not identify teams in: {event_title}")
+        return []
+
+    home_team = teams[0].strip()
+    away_team = teams[1].strip()
+
+    home_price = None
+    draw_price = None
+    away_price = None
 
     for market in event.get("markets", []):
 
-        # Only keep home win, draw, away win market.
-        # Can expand to different markets if desired (for future, but unlikely)
+        # Only keep moneyline markets.
+        # Could add more in the future, but unlikely right now
         if market.get("sportsMarketType") != "moneyline":
             continue
 
         # Skip closed markets.
         if market.get("closed") is True:
             continue
+
+        question = market.get("question", "")
 
         outcomes = parse_json_field(
             market.get("outcomes", [])
@@ -241,37 +241,41 @@ def get_polymarket_data(event):
         )
 
         for outcome, token_id in zip(outcomes, token_ids):
+            # Find the YES outcome only.
+            if outcome.lower() != "yes":
+                continue
 
             try:
                 price = get_buy_price(token_id)
             except requests.RequestException as error:
-                print(
-                    f"Could not get price for {outcome}: {error}"
-                )
+                print(f"Could not get price: {error}")
                 price = None
 
-            rows.append({
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "event": event_title,
-                "market": market.get("question", ""),
-                "outcome": outcome,
-                "price": price,
-                "probability": (
-                    price * 100
-                    if price is not None
-                    else None
-                ),
-                "url": event_url,
-            })
+            # Determine which of the three outcomes this is.
+            if "draw" in question.lower():
+                draw_price = (price + 0.01) * 100
+            elif home_team.lower() in question.lower():
+                home_price = (price + 0.01) * 100
+            elif away_team.lower() in question.lower():
+                away_price = (price + 0.01) * 100
 
-    return rows
+    if (home_price is None or draw_price is None or away_price is None):
+        print(f"Skipping non-moneyline event: {event_title}")
+        return []
 
+    return [{
+        "event": event_title,
+        "manual_input": "",
+        "home_price": home_price,
+        "draw_price": draw_price,
+        "away_price": away_price
+    }]
 
 # ============================================================
 # GOOGLE SHEETS
 # ============================================================
 
-def connect_to_sheet():
+def connect_to_sheet(worksheet_name):
     """
     Connect to Google Sheets using our service account.
     """
@@ -283,10 +287,10 @@ def connect_to_sheet():
     spreadsheet = client.open_by_key(SPREADSHEET_ID)
 
     try:
-        worksheet = spreadsheet.worksheet(WORKSHEET_NAME)
+        worksheet = spreadsheet.worksheet(worksheet_name)
     except gspread.WorksheetNotFound:
         worksheet = spreadsheet.add_worksheet(
-            title=WORKSHEET_NAME,
+            title=worksheet_name,
             rows=1000,
             cols=10,
         )
@@ -301,22 +305,20 @@ def setup_header(worksheet):
 
     if not worksheet.get_all_values():
         worksheet.append_row([
-            "Timestamp",
             "Event",
-            "Market",
-            "Team / Outcome",
-            "Share Cost",
-            "Implied Probability (%)",
-            "Polymarket URL",
+            "",
+            "Home win cost",
+            "Draw cost",
+            "Away win cost" 
         ])
 
 
-def write_to_sheet(rows):
+def write_to_sheet(rows, worksheet_name):
     """
     Add all results to Google Sheets.
     """
 
-    worksheet = connect_to_sheet()
+    worksheet = connect_to_sheet(worksheet_name)
 
     setup_header(worksheet)
 
@@ -324,13 +326,11 @@ def write_to_sheet(rows):
 
     for row in rows:
         values.append([
-            row["timestamp"],
             row["event"],
-            row["market"],
-            row["outcome"],
-            row["price"],
-            row["probability"],
-            row["url"],
+            row["manual_input"],
+            row["home_price"],
+            row["draw_price"],
+            row["away_price"]
         ])
 
     if values:
@@ -356,30 +356,32 @@ def main():
 
         try:
 
-            # Get all events associated with this URL
+            # Extract the league slug from the URL
+            league_slug = url.rstrip("/").split("/")[-2]
+
+            # Find the corresponding spreadsheet tab
+            worksheet_name = LEAGUE_TABS.get(league_slug)
+
+            if worksheet_name is None:
+                print(f"No spreadsheet tab configured for {league_slug}")
+                continue
+
+            # Get the events for this league
             events = get_events_from_url(url)
 
-            print(f"Found {len(events)} events.")
+            all_rows = []
 
-            # Process each event individually
             for event in events:
-
-                print(f"Processing: {event.get('title')}")
-
                 rows = get_polymarket_data(event)
-
-                print(f"Found {len(rows)} outcomes.")
-
                 all_rows.extend(rows)
+
+            write_to_sheet(all_rows, worksheet_name)
 
         except Exception as error:
 
             print(f"ERROR: {error}")
 
-    if all_rows:
-        write_to_sheet(all_rows)
-
-    else:
+    if all_rows == []:
         print("No data to write.")
 
 
