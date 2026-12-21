@@ -3,29 +3,7 @@ from urllib.parse import urlparse
 
 import requests
 
-# ============================================================
-# CONFIGURATION
-# ============================================================
-
-SPREADSHEET_ID = "1XPU1S78jp7WRdtaZPGpAHjaj0iniJivzzqgT6lpzEds"
-GOOGLE_CREDENTIALS_FILE = "service_account.json"
-
-# Put one or more Polymarket event URLs here.
-POLYMARKET_EVENTS = [
-    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games",
-    "https://polymarket.com/sports/soccer/sidebar/leagues/lal/games", 
-    "https://polymarket.com/sports/soccer/sidebar/leagues/bun/games"
-    # add more urls later, like la liga, bundesliga, etc.
-]
-
-# all leagues/competitions and their corresponding country/GSheet tab
-# add more later, including Champions League, Europa League, World Cup, etc.
-LEAGUE_TABS = {
-    "epl": "England", # Premier League
-    "lal": "Spain", # La Liga
-    "sea": "Italy", # Serie A
-    "bun": "Germany" # Bundesliga
-}
+from initial_config import SPREADSHEET_ID, GOOGLE_CREDENTIALS_FILE, POLYMARKET_EVENTS, LEAGUE_TABS
 
 # ============================================================
 # POLYMARKET
@@ -105,14 +83,6 @@ def get_events_from_url(url):
         response.raise_for_status()
 
         sports = response.json()
-
-        print("Debug:")
-        for item in sports:
-            print(
-            "Sport:", item.get("sport"),
-            "| Name:", item.get("name"),
-            "| Series:", item.get("series")
-            )
 
         # Find the league matching our URL
         league = next(
