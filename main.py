@@ -14,7 +14,8 @@ GOOGLE_CREDENTIALS_FILE = "service_account.json"
 
 # Put one or more Polymarket event URLs here.
 POLYMARKET_EVENTS = [
-    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games" 
+    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games",
+    "https://polymarket.com/sports/soccer/sidebar/leagues/lal/games"
     # add more urls later, like la liga, bundesliga, etc.
 ]
 
@@ -22,7 +23,7 @@ POLYMARKET_EVENTS = [
 # add more later, including Champions League, Europa League, World Cup, etc.
 LEAGUE_TABS = {
     "epl": "England",
-    "laliga": "Spain",
+    "lal": "Spain",
     "serie-a": "Italy",
     "bundesliga": "Germany"
 }
@@ -115,6 +116,14 @@ def get_events_from_url(url):
         response.raise_for_status()
 
         sports = response.json()
+
+        print("Debug:")
+        for item in sports:
+            print(
+            "Sport:", item.get("sport"),
+            "| Name:", item.get("name"),
+            "| Series:", item.get("series")
+            )
 
         # Find the league matching our URL
         league = next(
@@ -334,10 +343,8 @@ def write_to_sheet(rows, worksheet_name):
         ])
 
     if values:
-        worksheet.append_rows(
-            values,
-            value_input_option="USER_ENTERED",
-        )
+        worksheet.append_rows(values,
+            value_input_option="USER_ENTERED", table_range="A:E")
 
     print(f"Added {len(values)} rows to Google Sheets.")
 
