@@ -3,12 +3,6 @@ from urllib.parse import urlparse
 
 import requests
 
-from initial_config import SPREADSHEET_ID, GOOGLE_CREDENTIALS_FILE, POLYMARKET_EVENTS, LEAGUE_TABS
-
-# ============================================================
-# POLYMARKET
-# ============================================================
-
 GAMMA_API = "https://gamma-api.polymarket.com"
 CLOB_API = "https://clob.polymarket.com"
 
@@ -158,7 +152,6 @@ def get_buy_price(token_id):
         return None
 
     return float(price)
-
 
 
 def get_polymarket_data(event):

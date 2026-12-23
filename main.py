@@ -1,16 +1,6 @@
-import json
-from urllib.parse import urlparse
-
-import requests
-import gspread
-
 from initial_config import SPREADSHEET_ID, GOOGLE_CREDENTIALS_FILE, POLYMARKET_EVENTS, LEAGUE_TABS
 import polymarket_config
 import gsheets_config
-
-# ============================================================
-# MAIN
-# ============================================================
 
 def main():
 
