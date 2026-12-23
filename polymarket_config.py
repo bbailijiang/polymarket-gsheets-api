@@ -79,26 +79,17 @@ def get_events_from_url(url):
         sports = response.json()
 
         # Find the league matching our URL
-        league = next(
-            (
-                sport for sport in sports
-                if sport.get("sport", "").lower() == league_slug.lower()
-            ),
-            None
-        )
+        league = next((sport for sport in sports
+                if sport.get("sport", "").lower() == league_slug.lower()), None)
 
         if league is None:
-            raise ValueError(
-                f"Could not find league: {league_slug}"
-            )
+            raise ValueError(f"Could not find league: {league_slug}")
 
         # Extract its series ID
         series_id = league.get("series")
 
         if not series_id:
-            raise ValueError(
-                f"No series ID found for {league_slug}"
-            )
+            raise ValueError(f"No series ID found for {league_slug}")
 
         print(f"Found league: {league_slug}")
         print(f"Series ID: {series_id}")
@@ -155,7 +146,6 @@ def get_buy_price(token_id):
 
 
 def get_polymarket_data(event):
-
     event_title = event.get("title", "Unknown event")
 
     # Separate the home and away teams.
