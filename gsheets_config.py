@@ -61,6 +61,7 @@ def write_to_sheet(rows, worksheet_name):
         ])
 
     if values:
+        # future: figure out if value has already been appended
         worksheet.append_rows(values,
             value_input_option="USER_ENTERED", table_range="A:E")
 

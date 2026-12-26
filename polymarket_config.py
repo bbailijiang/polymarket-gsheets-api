@@ -57,18 +57,18 @@ def get_events_from_url(url):
     parsed = urlparse(url)
     parts = [part for part in parsed.path.split("/") if part]
 
-    # CASE 1: Individual event URL
+    # Individual event URL
     if "event" in parts:
         return [get_event(url)]
 
-    # CASE 2: League URL
+    # League URL
     if "leagues" in parts:
 
-        # Extract league abbreviation (e.g. epl)
+        # extract league abbreviation (e.g. epl)
         league_index = parts.index("leagues")
         league_slug = parts[league_index + 1]
 
-        # Get all sports/leagues from Polymarket
+        # get all sports/leagues from Polymarket
         response = requests.get(
             f"{GAMMA_API}/sports",
             timeout=20

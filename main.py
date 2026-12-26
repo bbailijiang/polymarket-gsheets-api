@@ -11,7 +11,6 @@ def main():
         print(f"\nReading: {url}")
 
         try:
-
             # Extract the league slug from the URL
             league_slug = url.rstrip("/").split("/")[-2]
 
@@ -34,7 +33,6 @@ def main():
             gsheets_config.write_to_sheet(all_rows, worksheet_name)
 
         except Exception as error:
-
             print(f"ERROR: {error}")
 
     if all_rows == []:
