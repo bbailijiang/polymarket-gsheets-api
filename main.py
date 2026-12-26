@@ -21,12 +21,24 @@ def main():
                 print(f"No spreadsheet tab configured for {league_slug}")
                 continue
 
+            worksheet = gsheets_config.connect_to_sheet(worksheet_name)
+            gsheets_config.setup_header(worksheet)
+            recent_events = gsheets_config.get_recent_events(worksheet)
+            
             # Get the events for this league
             events = polymarket_config.get_events_from_url(url)
 
             all_rows = []
 
             for event in events:
+                event_title = event.get("title", "Unknown event")
+
+                if event_title.strip().lower() in recent_events:
+                    print(f"Already imported: {event_title}")
+                    continue
+
+                print(f"New game found: {event_title}") # only if it didn't already exist
+
                 rows = polymarket_config.get_polymarket_data(event)
                 all_rows.extend(rows)
 

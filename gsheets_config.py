@@ -39,6 +39,22 @@ def setup_header(worksheet):
             "Away win cost" 
         ])
 
+def get_recent_events(worksheet, x=30):
+    """
+    Get the last x nonempty rows of the tab.
+    Used to avoid importing the same game if we already have.
+    """
+    first_col = worksheet.col_values(1)
+
+    existing_events = first_col[4:]
+
+    last_events = existing_events[-x:]
+
+    return {
+        event.strip().lower()
+        for event in last_events
+        if event.strip()
+    }
 
 def write_to_sheet(rows, worksheet_name):
     """
@@ -65,5 +81,5 @@ def write_to_sheet(rows, worksheet_name):
         worksheet.append_rows(values,
             value_input_option="USER_ENTERED", table_range="A:E")
 
-    print(f"Added {len(values)} rows to Google Sheets.")
+    print(f"Added {len(values)} rows to {worksheet_name}.")
 
