@@ -24,13 +24,42 @@ def main():
             worksheet = gsheets_config.connect_to_sheet(worksheet_name)
             gsheets_config.setup_header(worksheet)
             recent_events = gsheets_config.get_recent_events(worksheet)
-            
+
+            # (1) UPDATE COMPLETED GAMES
+
+            print("Checking completed games...")
+                        
+            closed_events = polymarket_config.get_closed_events_from_url(url)
+
+            for row in recent_events:
+                match_name = row[0]
+                if len(row) > 1 and row[1].strip():
+                    continue
+
+                for event in closed_events:
+                    print(f'Closed event: {event.get("title", "").strip().lower()}')
+                    if event.get("title", "").strip().lower() == match_name.strip().lower():
+
+                        result = polymarket_config.get_match_result(event)
+
+                        if result is not None:
+                            gsheets_config.update_match_result(
+                                worksheet,
+                                match_name,
+                                result)
+
+                        break
+
+
+            # (2) IMPORT NEW GAMES
+            print("Checking new games...")
+
             # Get the events for this league
-            events = polymarket_config.get_open_events_from_url(url)
+            open_events = polymarket_config.get_open_events_from_url(url)
 
-            all_rows = []
+            league_rows = []
 
-            for event in events:
+            for event in open_events:
                 event_title = event.get("title", "Unknown event")
 
                 if event_title.strip().lower() in recent_events:
@@ -40,9 +69,10 @@ def main():
                 print(f"New game found: {event_title}") # only if it didn't already exist
 
                 rows = polymarket_config.get_polymarket_data(event)
-                all_rows.extend(rows)
+                league_rows.extend(rows)
 
-            gsheets_config.write_to_sheet(all_rows, worksheet_name)
+            gsheets_config.write_to_sheet(league_rows, worksheet_name)
+            all_rows.extend(league_rows)
 
         except Exception as error:
             print(f"ERROR: {error}")

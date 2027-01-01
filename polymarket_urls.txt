@@ -1,0 +1,501 @@
+Control-F to find:
+Example: epl --> Premier League, lal --> La Liga, etc.
+(MIGHT BE NONEXHAUSTIVE)
+
+Sport: ufl | Name: UFL | Series: 12553
+Sport: cricadt10 | Name: Abu Dhabi T10 League | Series: 12574
+Sport: lmp | Name: Liga Mexicana del Pacífico | Series: 12565
+Sport: cricpakt20cup | Name: National T20 Cup | Series: 11278
+Sport: cricps | Name: Plunket Shield | Series: 11279
+Sport: cricpsl | Name: Pakistan Super League | Series: 11214
+Sport: cricsa20 | Name: SA20 | Series: 10450
+Sport: cricsm | Name: Super Smash | Series: 11218
+Sport: cricss | Name: Sheffield Shield | Series: 10453
+Sport: liiga | Name: Liiga | Series: 12566
+Sport: hbehfcl | Name: EHF Champions League | Series: 12554
+Sport: hockeychl | Name: Champions Hockey League | Series: 12567
+Sport: ncaalax | Name: NCAA Men's Lacrosse | Series: 12568
+Sport: ncaawlax | Name: NCAA Women's Lacrosse | Series: 12569
+Sport: rueuchall | Name: European Challenge Cup | Series: 12570
+Sport: ruprod2 | Name: Pro D2 | Series: 12571
+Sport: cricdhakadpl | Name: Dhaka Premier Division Cricket League | Series: 12572
+Sport: hbhandbold | Name: Håndboldligaen | Series: 12555
+Sport: hblnh | Name: LNH Division 1 | Series: 12556
+Sport: hbbundesliga | Name: Handball Bundesliga | Series: 12557
+Sport: hbnbi | Name: NB I | Series: 12558
+Sport: hbeliteserien | Name: Eliteserien | Series: 12559
+Sport: hbsuperliga | Name: Superliga | Series: 12560
+Sport: hbasobal | Name: Liga ASOBAL | Series: 12561
+Sport: hbhandboll | Name: Handbollsligan | Series: 12562
+Sport: crict20blast | Name: T20 Blast | Series: 11215
+Sport: kor | Name: K League 1 | Series: 10444
+Sport: lal | Name: LaLiga | Series: 10193
+Sport: liv | Name: LIV Golf | Series: 12421
+Sport: lol | Name: LoL | Series: 10311
+Sport: rurgr | Name: Rugby's Greatest Rivalry | Series: 12691
+Sport: gsc | Name: German Super Cup | Series: 12683
+Sport: wjc | Name: World Juniors | Series: 11975
+Sport: crictopend | Name: Top End T20 Series | Series: 12743
+Sport: weuq | Name: UEFA Women's EURO Qualification | Series: 11845
+Sport: cof | Name: North America WC Qualifiers | Series: 10244
+Sport: col | Name: UEFA Conference League | Series: 10437
+Sport: conl | Name: CONCACAF Nations League | Series: 10673
+Sport: cricilt20 | Name: International League T20 | Series: 11219
+Sport: cricipl | Name: Indian Premier League | Series: 11213
+Sport: cricmlc | Name: Major League Cricket | Series: 11221
+Sport: crict20lpl | Name: Lanka Premier League | Series: 10448
+Sport: el1 | Name: League One | Series: 11435
+Sport: pol | Name: Ekstraklasa | Series: 12320
+Sport: qat1 | Name: Qatar Stars League | Series: 12355
+Sport: setkamemd | Name: Setka Cup MD (M) | Series: 12330
+Sport: setkawoua | Name: Setka Cup UA (W) | Series: 12332
+Sport: vbefeler | Name: Efeler Ligi | Series: 11922
+Sport: vbeuro | Name: EuroVolley | Series: 11931
+Sport: vbliguea | Name: Ligue A | Series: 11924
+Sport: vbplusliga | Name: PlusLiga | Series: 11921
+Sport: vbsvleague | Name: SV.League | Series: 11926
+Sport: cricthunderbolt | Name: Thunderbolt | Series: 11339
+Sport: vbvleague | Name: V-League (Korea) | Series: 11927
+Sport: vbworlds | Name: Volleyball World Championship | Series: 11930
+Sport: nascar-xfinity | Name: NASCAR Xfinity Series | Series: 12576
+Sport: uru1 | Name: Uruguayan Primera División | Series: 11862
+Sport: powerslap | Name: Power Slap | Series: 11286
+Sport: indycar | Name: IndyCar | Series: 11970
+Sport: nascar | Name: NASCAR | Series: 12575
+Sport: crickcct20 | Name: KCC T20 Summer League | Series: 12749
+Sport: cricdpl | Name: Delhi Premier League | Series: 12739
+Sport: cricassam | Name: Assam Premier League | Series: 12740
+Sport: crickcl | Name: Kerala Cricket League T20 | Series: 12746
+Sport: cricetpl | Name: European T20 Premier League | Series: 12745
+Sport: crictnpl | Name: Tamil Nadu Premier League | Series: 12738
+Sport: cricupt20 | Name: Uttar Pradesh T20 | Series: 12747
+Sport: crict20max | Name: KFC T20 Max | Series: 12748
+Sport: daviscup | Name: Davis Cup | Series: 12826
+Sport: nascar-truck | Name: NASCAR Truck Series | Series: 12577
+Sport: cricodcw | Name: Metro Bank One Day Cup Women | Series: 12751
+Sport: bkfibaw | Name: FIBA Women's World Cup | Series: 12783
+Sport: cricshield | Name: Sheffield Shield | Series: 10453
+Sport: cricsherepunjab | Name: Sher-E-Punjab T20 | Series: 12784
+Sport: cricdplw | Name: Women's Delhi Premier League T20 | Series: 12785
+Sport: cricnrwt10 | Name: German Super League NRW T10 | Series: 12786
+Sport: ttolympics | Name: Olympic Table Tennis | Series: 11916
+Sport: ecu1 | Name: LigaPro Serie A | Series: 11863
+Sport: euc | Name: European Championship | Series: 11430
+Sport: el2 | Name: League Two | Series: 11436
+Sport: elc | Name: EFL Championship | Series: 10355
+Sport: enl | Name: National League | Series: 11445
+Sport: ere | Name: Eredivisie | Series: 10286
+Sport: es2 | Name: LaLiga2 | Series: 10672
+Sport: euroleague | Name: EuroLeague | Series: 10371
+Sport: f1 | Name: Formula 1 | Series: 11635
+Sport: sui | Name: Swiss Super League | Series: 12319
+Sport: ttcup | Name: TT Cup | Series: 12326
+Sport: ewq | Name: Europe WC Qualifiers | Series: 10243
+Sport: tur | Name: Süper Lig | Series: 10292
+Sport: cricecspt | Name: ECS Portugal | Series: 12787
+Sport: cricmajort20 | Name: Major Clubs T20 | Series: 12788
+Sport: abb | Name: Big Bash League | Series: 10449
+Sport: cricomand50 | Name: Oman D50 | Series: 12789
+Sport: lmb | Name: Liga Mexicana de Béisbol | Series: 12790
+Sport: fin1 | Name: Veikkausliiga | Series: 11864
+Sport: isl1 | Name: Besta deild karla | Series: 11865
+Sport: ncaabaseball | Name: NCAA Baseball | Series: 12791
+Sport: irl1 | Name: League of Ireland Premier Division | Series: 11866
+Sport: bjkcup | Name: Billie Jean King Cup | Series: 12827
+Sport: afcq | Name: Africa Cup of Nations Qualifiers | Series: 12854
+Sport: ppa-doubles | Name: PPA Doubles | Series: 11697
+Sport: pt2 | Name: Liga Portugal 2 | Series: 12895
+Sport: boxing | Name: Boxing | Series: 12578
+Sport: kaz1 | Name: Kazakhstan Premier League | Series: 11867
+Sport: modus | Name: MODUS Super Series | Series: 12755
+Sport: ppa-singles | Name: PPA Singles | Series: 11697
+Sport: bra3 | Name: Brasileirão Série C | Series: 11869
+Sport: dehl | Name: DEL | Series: 10701
+Sport: den | Name: Danish Superliga | Series: 10363
+Sport: nor2 | Name: OBOS-ligaen | Series: 11871
+Sport: pdcdarts | Name: PDC | Series: 12754
+Sport: cricwncl | Name: WNCL | Series: 10909
+Sport: crint | Name: International | Series: 10528
+Sport: efl | Name: EFL CUP | Series: 10329
+Sport: cwc | Name: FIFA Club World Cup | Series: 11461
+Sport: uwec | Name: UEFA Women's Europa Cup | Series: 12865
+Sport: cricmcat20 | Name: Singer-MCA Super Premier T20 | Series: 13001
+Sport: czechligapro | Name: Czech Liga Pro | Series: 12325
+Sport: cricwbbl | Name: Women's Big Bash League | Series: 12979
+Sport: afl | Name: AFL | Series: 12563
+Sport: acl2 | Name: AFC Champions League Two | Series: 12949
+Sport: mex2 | Name: Liga de Expansión MX | Series: 12889
+Sport: uzb1 | Name: Uzbekistan Super League | Series: 11868
+Sport: swe2 | Name: Superettan | Series: 11872
+Sport: est1 | Name: Premium Liiga | Series: 11873
+Sport: poker | Name: Poker | Series: 12579
+Sport: rodeo | Name: Rodeo | Series: 12580
+Sport: aut | Name: Austria Bundesliga | Series: 11636
+Sport: fro1 | Name: Betri deildin | Series: 11878
+Sport: cfb | Name: College Football | Series: 12756
+Sport: canch | Name: Canadian Championship | Series: 12802
+Sport: dfb | Name: DFB-Pokal | Series: 10317
+Sport: dota2 | Name: Dota 2 | Series: 10309
+Sport: crichksixes | Name: Hong Kong Sixes | Series: 12980
+Sport: bkcl | Name: Basketball Champions League | Series: 10879
+Sport: fifwc | Name: World Cup | Series: 11433
+Sport: bkfr1 | Name: Betclic Élite | Series: 10872
+Sport: bkligend | Name: Liga ACB | Series: 10878
+Sport: blr1 | Name: Belarusian Premier League | Series: 11876
+Sport: chi2 | Name: China League One | Series: 11880
+Sport: cricwcl | Name: World Championship of Legends | Series: 12874
+Sport: fif | Name: FIFA Friendlies | Series: 10238
+Sport: kor2 | Name: K League 2 | Series: 11879
+Sport: bkvtb | Name: VTB United League | Series: 11465
+Sport: lva1 | Name: Virslīga | Series: 11874
+Sport: es3 | Name: Primera Federación | Series: 12890
+Sport: bl3 | Name: 3. Liga | Series: 12891
+Sport: nln | Name: National League North | Series: 12892
+Sport: nls | Name: National League South | Series: 12893
+Sport: ltu1 | Name: A Lyga | Series: 11875
+Sport: geo1 | Name: Erovnuli Liga | Series: 11877
+Sport: ja3 | Name: J3 League | Series: 12894
+Sport: efa | Name: FA Cup | Series: 10314
+Sport: col2 | Name: Categoría Primera B | Series: 11881
+Sport: wtt | Name: WTT | Series: 12951
+Sport: chl2 | Name: Primera B (Chile) | Series: 11882
+Sport: uslc | Name: USL Championship | Series: 12318
+Sport: utr | Name: UTR | Series: 13263
+Sport: usoc | Name: US Open Cup | Series: 12581
+Sport: isc | Name: Supercoppa Italiana | Series: 12582
+Sport: hun | Name: NB I | Series: 11640
+Sport: saf1 | Name: South Africa Premiership | Series: 12360
+Sport: u20wwc | Name: FIFA U-20 Women's World Cup | Series: 12804
+Sport: wsl2 | Name: Women's Super League 2 | Series: 12875
+Sport: serc | Name: Serie C | Series: 12953
+Sport: grc | Name: Greek Cup | Series: 11457
+Sport: cricnpl | Name: Nepal Premier League | Series: 12978
+Sport: chfa | Name: China FA Cup | Series: 12322
+Sport: fl1 | Name: Ligue 1 | Series: 10195
+Sport: hok | Name: Honor of Kings | Series: 10434
+Sport: hr1 | Name: Prva Liga | Series: 11451
+Sport: fpd | Name: Liga FPD | Series: 11434
+Sport: ire | Name: League of Ireland Premier Division | Series: 11642
+Sport: fr2 | Name: Ligue 2 | Series: 10675
+Sport: frtc | Name: Trophée des Champions | Series: 12359
+Sport: gtm | Name: Liga Nacional de Guatemala | Series: 11438
+Sport: icwq | Name: WCQ Inter-Confederation | Series: 11463
+Sport: itc | Name: Coppa Italia | Series: 10287
+Sport: ned2 | Name: Eerste Divisie | Series: 12353
+Sport: bul | Name: efbet Liga | Series: 11643
+Sport: slo | Name: Slovenia PrvaLiga | Series: 11641
+Sport: sclc | Name: Scotland League Cup | Series: 12321
+Sport: uae1 | Name: UAE Pro League | Series: 12354
+Sport: gre1 | Name: Greece Super League | Series: 12356
+Sport: isr | Name: Israeli Premier League | Series: 11638
+Sport: ptsc | Name: Portugal Super Cup | Series: 12357
+Sport: ecs | Name: Community Shield | Series: 12358
+Sport: par1 | Name: Paraguay Primera División | Series: 12361
+Sport: rlchallenge | Name: RFL Challenge Cup | Series: 12583
+Sport: darts | Name: Darts | Series: 12754,12755
+Sport: bkjpn | Name: B.League | Series: 11470
+Sport: cricranji | Name: Ranji Trophy | Series: 12573
+Sport: bkarg | Name: Liga Nacional de Básquet | Series: 10873
+Sport: bknbl | Name: NBL | Series: 10876
+Sport: brco | Name: Copa do Brasil | Series: 11460
+Sport: jap | Name: J1 League | Series: 10360
+Sport: bkseriea | Name: Lega Basket Serie A | Series: 10877
+Sport: bun | Name: Bundesliga | Series: 10194
+Sport: caf | Name: Africa WC Qualifiers | Series: 10240
+Sport: mlbb | Name: Mobile Legends: Bang Bang | Series: 10426
+Sport: vbligueb | Name: Ligue B | Series: 12585
+Sport: vbligueaw | Name: Ligue A Women | Series: 12586
+Sport: vbbundesligaw | Name: 1. Bundesliga Women | Series: 12587
+Sport: vb2bundesliga | Name: 2. Bundesliga | Series: 12588
+Sport: vb2bundesligaw | Name: 2. Bundesliga Women | Series: 12589
+Sport: ahl | Name: AHL | Series: 10699
+Sport: bkcba | Name: CBA | Series: 10875
+Sport: brcm | Name: Campeonato Mineiro | Series: 11439
+Sport: ccc | Name: CONCACAF Champions Cup | Series: 11464
+Sport: cdr | Name: Copa del Rey | Series: 10316
+Sport: vbbelligaa | Name: Belgian Liga A | Series: 12590
+Sport: vbdivisao1 | Name: Portuguese I Divisão | Series: 12591
+Sport: ncaahockey | Name: NCAA Men's Hockey | Series: 12959
+Sport: cde | Name: Coupe de France | Series: 10315
+Sport: bkaba | Name: ABA League | Series: 11467
+Sport: bkbbl | Name: Basketball Bundesliga | Series: 11466
+Sport: bkbsl | Name: Basketbol Süper Ligi | Series: 11468
+Sport: bkfibaqaf | Name: Africa FIBA World Cup Qualifiers | Series: 11471
+Sport: bkfibaqam | Name: Americas FIBA World Cup Qualifiers | Series: 11472
+Sport: bkgr1 | Name: Greek Basket League | Series: 11469
+Sport: cehl | Name: Czech Extraliga | Series: 10702
+Sport: crichundred | Name: The Hundred | Series: 12348
+Sport: bkkbl | Name: KBL | Series: 10874
+Sport: crichundredw | Name: The Hundred (W) | Series: 12349
+Sport: wsl | Name: Women's Super League | Series: 12596
+Sport: tha1 | Name: Thai League 1 | Series: 12597
+Sport: argcopa | Name: Copa Argentina | Series: 12365
+Sport: idn1 | Name: Indonesia Liga 1 | Series: 12598
+Sport: idn2 | Name: Indonesia Liga 2 | Series: 12599
+Sport: srb | Name: Serbian SuperLiga | Series: 11639
+Sport: motogp | Name: MotoGP | Series: 12961
+Sport: cricecsch | Name: ECS Switzerland | Series: 12370
+Sport: cricecseng | Name: ECS England | Series: 12371
+Sport: cricmaharani | Name: Maharani Trophy | Series: 12372
+Sport: cricmukono | Name: Mukono Super Smash | Series: 12373
+Sport: crickerala | Name: Kuwait Kerala PL | Series: 12374
+Sport: cricjclt10 | Name: JCL T10 | Series: 12375
+Sport: cricppl | Name: Pondicherry PL | Series: 12376
+Sport: cricfalcons | Name: Falcons Super League | Series: 12377
+Sport: cricinterprov | Name: Inter-Provincial | Series: 12378
+Sport: dpwt | Name: DP World Tour | Series: 12420
+Sport: mex | Name: Liga MX | Series: 10290
+Sport: kft | Name: Korn Ferry Tour | Series: 12468
+Sport: moto2 | Name: Moto2 | Series: 12962
+Sport: cricbpl | Name: Bangladesh Premier League | Series: 10588
+Sport: moto3 | Name: Moto3 | Series: 12963
+Sport: wsbk | Name: World Superbikes | Series: 12964
+Sport: lec | Name: Leagues Cup | Series: 11449
+Sport: lib | Name: Copa Libertadores | Series: 10289
+Sport: formulae | Name: Formula E | Series: 12965
+Sport: crichkt20w | Name: HK T20 PLW | Series: 11280
+Sport: criclcl | Name: Legends League Cricket | Series: 11337
+Sport: cricnt20c | Name: National T20 Cup | Series: 11338
+Sport: usc | Name: UEFA Super Cup | Series: 12224
+Sport: bl2 | Name: 2. Bundesliga | Series: 10670
+Sport: chess | Name: Chess | Series: 11480
+Sport: atc | Name: ÖFB Cup | Series: 11455
+Sport: bkbsn | Name: BSN | Series: 11890
+Sport: bkcebl | Name: CEBL | Series: 11893
+Sport: usl1 | Name: USL League One | Series: 12363
+Sport: bklnbp | Name: LNBP | Series: 12969
+Sport: bkeurocup | Name: EuroCup | Series: 11884
+Sport: ven1 | Name: Venezuelan Primera División | Series: 11870
+Sport: tur2 | Name: Turkey 1. Lig | Series: 12362
+Sport: cafcl | Name: CAF Champions League | Series: 12364
+Sport: aze1 | Name: Azerbaijan Premier League | Series: 12547
+Sport: aze2 | Name: Azerbaijan First Division | Series: 12548
+Sport: azec | Name: Azerbaijan Cup | Series: 12549
+Sport: aseanw | Name: ASEAN Championship Women | Series: 12550
+Sport: bra | Name: Brasileirão Série A | Series: 10359
+Sport: bkibl | Name: IBL | Series: 11892
+Sport: vbsuperlega | Name: SuperLega | Series: 11920
+Sport: vbsuperliga | Name: Superliga Série A | Series: 11923
+Sport: vbvnl | Name: Volleyball Nations League | Series: 11928
+Sport: chi | Name: Chinese Super League | Series: 10439
+Sport: codmw | Name: Call of Duty | Series: 10427
+Sport: copaam | Name: Copa America | Series: 11429
+Sport: afwq | Name: Africa WC Qualifiers | Series: 10240
+Sport: aswq | Name: Asia WC Qualifiers | Series: 10241
+Sport: cricbbl | Name: Big Bash League | Series: 10449
+Sport: clf | Name: Club Friendlies | Series: 12410
+Sport: ccup | Name: Campeones Cup | Series: 12417
+Sport: nirl1 | Name: NIFL Premiership | Series: 12543
+Sport: aflw | Name: AFL Women | Series: 12564
+Sport: canpl | Name: Canadian Premier League | Series: 12544
+Sport: tpe1 | Name: Taiwan Football Premier League | Series: 12545
+Sport: tpew | Name: Taiwan Mulan Football League | Series: 12546
+Sport: cricodc | Name: One Day Cup | Series: 12367
+Sport: asean | Name: ASEAN Championship | Series: 12516
+Sport: rlsuper | Name: Super League | Series: 12452
+Sport: rueuchamp | Name: European Rugby Champions Cup | Series: 10882
+Sport: ruprem | Name: Premiership Rugby | Series: 10840
+Sport: setkameua | Name: Setka Cup UA (M) | Series: 12329
+Sport: argpn | Name: Primera Nacional | Series: 11861
+Sport: bel1 | Name: Belgium Pro League | Series: 12351
+Sport: bel2 | Name: Challenger Pro League | Series: 12352
+Sport: acle | Name: AFC Champions League Elite | Series: 11644
+Sport: aseanc | Name: ASEAN Club Championship | Series: 12551
+Sport: bkisrsl | Name: Israeli Basketball Premier League | Series: 11886
+Sport: con | Name: South America WC Qualifiers | Series: 10246
+Sport: ptc | Name: Taça de Portugal | Series: 11454
+Sport: r6siege | Name: Rainbow Six Siege | Series: 10432
+Sport: rl | Name: Rocket League | Series: 10433
+Sport: rlnrl | Name: NRL | Series: 12451
+Sport: ruchamp | Name: The Rugby Championship | Series: 10884
+Sport: bklkl | Name: LKL | Series: 11885
+Sport: rus | Name: Russian Premier League | Series: 10313
+Sport: criccsat20w | Name: CSA T20 Women | Series: 10446
+Sport: itsb | Name: Serie B | Series: 10676
+Sport: rusrp | Name: Super Rugby Pacific | Series: 10883
+Sport: rutopft | Name: Top 14 | Series: 10841
+Sport: ruurc | Name: United Rugby Championship | Series: 10881
+Sport: sawq | Name: South America WC Qualifiers | Series: 10246
+Sport: skc | Name: King Cup | Series: 11450
+Sport: sud | Name: Copa Sudamericana | Series: 10291
+Sport: swe | Name: Allsvenskan | Series: 11637
+Sport: ttchallenger | Name: TT Challenger Series | Series: 12327
+Sport: criccpl | Name: Caribbean Premier League | Series: 11216
+Sport: nbasl | Name: NBA Summer League | Series: 12174
+Sport: ncag | Name: CONCACAF Gold Cup | Series: 11432
+Sport: nlc | Name: KNVB Beker | Series: 11459
+Sport: ja2 | Name: J2 League | Series: 10443
+Sport: nawq | Name: North America WC Qualifiers | Series: 10244
+Sport: nor | Name: Eliteserien | Series: 10362
+Sport: rusixnat | Name: Six Nations | Series: 10880
+Sport: sc1 | Name: StarCraft: Brood War | Series: 10436
+Sport: spl | Name: Saudi Pro League | Series: 10361
+Sport: ssc | Name: Supercopa de España | Series: 10863
+Sport: svk1 | Name: Niké liga | Series: 11452
+Sport: trsk | Name: TFF Süper Kupa | Series: 11453
+Sport: bkplk | Name: PLK | Series: 11887
+Sport: bkkls | Name: KLS | Series: 11888
+Sport: bkvensl | Name: Venezuela SuperLiga | Series: 11891
+Sport: bknznbl | Name: New Zealand NBL | Series: 12552
+Sport: bkligarg | Name: Liga Argentina | Series: 11894
+Sport: bknbb | Name: NBB | Series: 11889
+Sport: vbbundesliga | Name: Volleyball Bundesliga | Series: 11925
+Sport: vbcl | Name: CEV Champions League | Series: 11929
+Sport: sc2 | Name: StarCraft II | Series: 10435
+Sport: ofc | Name: Oceania WC Qualifiers | Series: 10294
+Sport: owq | Name: Oceania WC Qualifiers | Series: 10294
+Sport: cricjcl | Name: JCL T20 | Series: 11998
+Sport: cricshpageeza | Name: Shpageeza | Series: 11996
+Sport: cricmaharaja | Name: Maharaja T20 | Series: 11990
+Sport: criccoppat10 | Name: Coppa il Mondo | Series: 11992
+Sport: cricecsbg | Name: ECS Bulgaria | Series: 11993
+Sport: cricnsk | Name: NSK Trophy | Series: 11994
+Sport: cricapl | Name: Andhra Premier League | Series: 11995
+Sport: crickpl | Name: KPL Indo Nepal | Series: 11997
+Sport: cricgsl | Name: Global Super League | Series: 12366
+Sport: cricodcl2w | Name: One Day Cup L2 (W) | Series: 12368
+Sport: cricgermant10 | Name: German Super League | Series: 12369
+Sport: ttelite | Name: TT Elite Series | Series: 12324
+Sport: crictelangana | Name: Telangana T20 | Series: 11991
+Sport: uef | Name: Europe WC Qualifiers | Series: 10243
+Sport: j2100 | Name: J2 League | Series: 10443
+Sport: ow | Name: Overwatch | Series: 10430
+Sport: por | Name: Primeira Liga | Series: 10330
+Sport: scoc | Name: Scottish Cup | Series: 11458
+Sport: scop | Name: Scottish Premiership | Series: 10674
+Sport: setkamecz | Name: Setka Cup CZ (M) | Series: 12331
+Sport: lpga | Name: LPGA | Series: 12419
+Sport: bkbul | Name: Bulgaria NBL | Series: 12433
+Sport: bkfi2 | Name: Finland I Divisioona A | Series: 12447
+Sport: bkfr2 | Name: France Elite 2 | Series: 12443
+Sport: wimbledon | Name: Wimbledon | Series: 12012
+Sport: wta | Name: WTA Tour | Series: 10366
+Sport: ueq | Name: UEFA Euro Qualification | Series: 11431
+Sport: ukr1 | Name: Ukrainian Premier League | Series: 11241
+Sport: unl | Name: UEFA Nations League | Series: 11446
+Sport: afcl | Name: AFC Champions League Elite | Series: 11644
+Sport: ttworldcup | Name: ITTF World Cup | Series: 11914
+Sport: wch | Name: IIHF World Championship | Series: 11648
+Sport: bkaut | Name: Austria Superliga | Series: 12432
+Sport: bkblr | Name: Belarus Premier League | Series: 12450
+Sport: bkcyp | Name: Cyprus Division A | Series: 12434
+Sport: bkden | Name: Denmark Basketligaen | Series: 12435
+Sport: bkes2 | Name: Spain Primera FEB | Series: 12446
+Sport: bkest | Name: Estonia KML | Series: 12436
+Sport: bkcze | Name: Czech NBL | Series: 12428
+Sport: arg | Name: Liga Profesional de Fútbol | Series: 10312
+Sport: bksvk | Name: Slovakia SBL | Series: 12440
+Sport: atp | Name: ATP Tour | Series: 10365
+Sport: auc | Name: Australia Cup | Series: 11456
+Sport: aus | Name: A-League Men | Series: 10438
+Sport: val | Name: Valorant | Series: 10369
+Sport: bkmkd | Name: Macedonia Prva Liga | Series: 12438
+Sport: bknor | Name: Norway BLNO | Series: 12439
+Sport: bksvn | Name: Slovenia Liga Nova KBM | Series: 12441
+Sport: bkukr | Name: Ukraine Superleague | Series: 12442
+Sport: acn | Name: Africa Cup of Nations | Series: 10786
+Sport: afc | Name: Asia WC Qualifiers | Series: 10241
+Sport: bkbel | Name: Belgium BNXT | Series: 12426
+Sport: bkfibaqas | Name: Asia FIBA World Cup Qualifiers | Series: 11473
+Sport: bkfibaqeu | Name: Europe FIBA World Cup Qualifiers | Series: 11474
+Sport: bkcro | Name: Croatia Premijer liga | Series: 12424
+Sport: bkfin | Name: Finland Korisliiga | Series: 12427
+Sport: bkrus | Name: Russia Superleague | Series: 12449
+Sport: creng | Name: Cricket England | Series: 10750
+Sport: cpbl | Name: CPBL | Series: 11972
+Sport: crict20blastl2w | Name: T20 Blast Women 2 | Series: 11841
+Sport: crict20blastw | Name: T20 Blast Women | Series: 11840
+Sport: crict20plw | Name: T20 Premier League Women | Series: 11220
+Sport: bkgr2 | Name: Greece Elite League | Series: 12444
+Sport: bkit2 | Name: Italy Serie A2 | Series: 12445
+Sport: bkkaz | Name: Kazakhstan NBL | Series: 12437
+Sport: bkkz2 | Name: Kazakhstan Higher League | Series: 12448
+Sport: bklat | Name: Latvia LBL | Series: 12423
+Sport: bkgbr | Name: Great Britain SLB | Series: 12431
+Sport: bkhun | Name: Hungary NB I/A | Series: 12429
+Sport: bkmex | Name: Mexico LNBP | Series: 12430
+Sport: bkned | Name: Netherlands BNXT | Series: 12425
+Sport: crafgwi20 | Name: Afghanistan vs West Indies T20I | Series: 10910
+Sport: craus | Name: Cricket Australia | Series: 10752
+Sport: crban | Name: Cricket Bangladesh | Series: 10799
+Sport: crbtnmlyhkg20 | Name: Bhutan Tri-Series | Series: 10911
+Sport: crictbcl | Name: T20 Brisbane Champions League | Series: 11513
+Sport: crind | Name: Cricket India | Series: 10748
+Sport: crpak | Name: Cricket Pakistan | Series: 10751
+Sport: crsou | Name: Cricket South Africa | Series: 10753
+Sport: cwbb | Name: Women's College Basketball | Series: 10471
+Sport: crnew | Name: Cricket New Zealand | Series: 10755
+Sport: cru19wc | Name: U19 Cricket World Cup | Series: 10907
+Sport: cruae | Name: Cricket UAE | Series: 10754
+Sport: crwncl | Name: Women's National Cricket League | Series: 10909
+Sport: crwpl20 | Name: Women's Premier League | Series: 10908
+Sport: crwt20wcgq | Name: Women's T20 World Cup Qualifier | Series: 10912
+Sport: cs2 | Name: CS2 | Series: 10310
+Sport: csa | Name: CSA T20 Challenge | Series: 10446
+Sport: cuba | Name: Serie Nacional | Series: 11971
+Sport: fifa | Name: EA Sports FC | Series: 10428
+Sport: nba | Name: NBA | Series: 10345
+Sport: mwoh | Name: Men's Olympic Hockey | Series: 11136
+Sport: nfl | Name: NFL | Series: 12185
+Sport: sc | Name: StarCraft: Brood War | Series: 10436
+Sport: ncaab | Name: March Madness | Series: 39
+Sport: ttbl | Name: TTBL | Series: 11919
+Sport: ttcl | Name: Table Tennis Champions League | Series: 11917
+Sport: tteuropecup | Name: TT Europe Cup | Series: 11918
+Sport: mlb | Name: MLB | Series: 3
+Sport: fifaw | Name: FIFA Women's World Cup | Series: 11448
+Sport: kbo | Name: KBO | Series: 10370
+Sport: khl | Name: KHL | Series: 10700
+Sport: lidom | Name: LIDOM | Series: 11973
+Sport: lol-wild-rift | Name: League of Legends: Wild Rift | Series: 10429
+Sport: lpl | Name: Lanka Premier League | Series: 10448
+Sport: lvbp | Name: LVBP | Series: 11974
+Sport: mls | Name: MLS | Series: 10189
+Sport: nwsl | Name: NWSL | Series: 11462
+Sport: odi | Name: ODI | Series: 10451
+Sport: she | Name: Sheffield Shield | Series: 10453
+Sport: t20 | Name: T20 Internationals | Series: 10445
+Sport: test | Name: Test Cricket | Series: 10661
+Sport: npb | Name: NPB | Series: 11968
+Sport: ttworlds | Name: ITTF World Championships | Series: 11915
+Sport: shl | Name: SHL | Series: 10695
+Sport: sasa | Name: SA20 | Series: 10450
+Sport: pubg | Name: PUBG | Series: 10431
+Sport: nhl | Name: NHL | Series: 10346
+Sport: sea | Name: Serie A | Series: 10203
+Sport: snhl | Name: National League | Series: 10703
+Sport: ufc | Name: UFC | Series: 38
+Sport: bra2 | Name: Brasileirão Série B | Series: 10973
+Sport: chi1 | Name: Liga de Primera | Series: 10965
+Sport: mar1 | Name: Botola Pro | Series: 10968
+Sport: egy1 | Name: Egyptian Premier League | Series: 10969
+Sport: cze1 | Name: Chance Liga | Series: 10970
+Sport: bol1 | Name: Bolivian Primera División | Series: 10966
+Sport: atp-doubles | Name: ATP Doubles | Series: 11632
+Sport: isp | Name: Indian Super League | Series: 10364
+Sport: itf | Name: ITF | Series: 11634
+Sport: per1 | Name: Liga 1 | Series: 10967
+Sport: rou1 | Name: SuperLiga | Series: 10971
+Sport: uel | Name: UEFA Europa League | Series: 10209
+Sport: uwcl | Name: UEFA Women's Champions League | Series: 11240
+Sport: wta-doubles | Name: WTA Doubles | Series: 11633
+Sport: wnba | Name: WNBA | Series: 10105
+Sport: wttmen | Name: WTT Men's Singles | Series: 11198
+Sport: wttwom | Name: WTT Women's Singles | Series: 11199
+Sport: wwcquefa | Name: UEFA Women's World Cup Qualifiers | Series: 11846
+Sport: cfl | Name: CFL | Series: 11839
+Sport: ipl | Name: IPL | Series: 44
+Sport: pga | Name: PGA | Series: 10976
+Sport: wbc | Name: World Baseball Classic | Series: 11249
+Sport: zuffa | Name: Zuffa | Series: 10954
+Sport: cycling | Name: Cycling | Series: 12336
+Sport: cbb | Name: College Basketball | Series: 10470
+Sport: col1 | Name: Categoría Primera A | Series: 10964
+Sport: weuc | Name: UEFA Women's EURO | Series: 11447
+Sport: wwoh | Name: Women's Olympic Hockey | Series: 11137
+Sport: epl | Name: Premier League | Series: 10188
+Sport: j1100 | Name: J1 League | Series: 10360
+Sport: mlp | Name: Pickleball | Series: 11697
+Sport: pll | Name: Premier Lacrosse League | Series: 11262
+Sport: ucl | Name: UEFA Champions League | Series: 10204
+Sport: wll | Name: WLL | Series: 11263

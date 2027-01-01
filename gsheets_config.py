@@ -39,7 +39,7 @@ def setup_header(worksheet):
             "Away win cost" 
         ])
 
-def get_recent_events(worksheet, x=30):
+def get_recent_events(worksheet, x=50):
     """
     Get the last x nonempty rows of the tab.
     Used to avoid importing the same game if we already have.
