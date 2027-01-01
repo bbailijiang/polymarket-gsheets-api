@@ -44,6 +44,7 @@ def get_series_id_from_url(url):
     parts = get_parts(url)
 
     # Handling individual matches and other non-league events
+    # given implementation, most likely won't be raised, but just in case
     if "leagues" not in parts:
         raise ValueError(f"Not a league URL: {url}")
 
@@ -262,3 +263,56 @@ def get_polymarket_data(event):
         "draw_price": draw_price,
         "away_price": away_price
     }]
+
+def get_match_result(event):
+    """
+    Given a closed match, determine the result.
+    Return "Home", "Away", "Draw", or None if else.
+    """
+
+    event_title = event.get("title", "Unknown event")
+
+    teams = event_title.split(" vs. ")
+
+    # if for some reason something bad happens
+    if len(teams) != 2:
+        return None
+
+    home_team = teams[0].strip()
+    away_team = teams[1].strip()
+
+    for market in event.get("markets", []):
+
+        if market.get("sportsMarketType") != "moneyline":
+            continue
+
+        outcomes = parse_json_field(
+            market.get("outcomes", [])
+        )
+
+        outcome_prices = parse_json_field(
+            market.get("outcomePrices", [])
+        )
+
+        question = market.get("question", "").lower()
+
+        # Find the resolved YES outcome.
+        for outcome, outcome_price in zip(outcomes, outcome_prices):
+
+            if outcome.lower() != "yes":
+                continue
+
+            # A resolved YES outcome should have a price of 1.
+            if float(outcome_price) != 1:
+                continue
+
+            if "draw" in question:
+                return "Draw"
+
+            elif home_team.lower() in question:
+                return "Home"
+
+            elif away_team.lower() in question:
+                return "Away"
+
+    return None
