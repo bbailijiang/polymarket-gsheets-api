@@ -27,6 +27,55 @@ def get_slug(event_url):
 
     return parts[event_index + 1]
 
+def get_parts(url):
+    """
+    Returns parts of the url separated by forward slashes (/)
+    """
+    parsed = urlparse(url)
+    parts = [part for part in parsed.path.split("/") if part]
+
+    return parts
+
+def get_series_id_from_url(url):
+    """
+    Find the Polymarket series ID corresponding to a league URL.
+    """
+
+    parts = get_parts(url)
+
+    # Handling individual matches and other non-league events
+    if "leagues" not in parts:
+        raise ValueError(f"Not a league URL: {url}")
+
+    # League URL 
+    league_index = parts.index("leagues")
+
+    # safety access check here just in case
+    if league_index + 1 >= len(parts):
+        raise ValueError(f"Could not determine league from URL: {url}")
+
+    league_slug = parts[league_index + 1]
+
+    print(f"Found league index: {league_index}")
+    print(f"Found league slug: {league_slug}")
+
+    response = requests.get(
+        f"{GAMMA_API}/sports",
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    sports = response.json()
+
+    league = next((sport for sport in sports
+            if sport.get("sport", "").lower() == league_slug.lower()),
+        None)
+
+    if league is None:
+        raise ValueError(f"Could not find league: {league_slug}")
+
+    return league.get("series")
 
 def get_event(event_url):
     slug = get_slug(event_url)
@@ -48,69 +97,69 @@ def get_event(event_url):
 
     return events[0]
 
-def get_events_from_url(url):
+def get_open_events_from_url(url):
     """
     Accept either an individual Polymarket event URL or a league URL.
-    Return a list of events.
+    Return a list of OPEN events.
     """
+    parts = get_parts(url)
 
-    parsed = urlparse(url)
-    parts = [part for part in parsed.path.split("/") if part]
-
-    # Individual event URL
+    # Individual event url:
     if "event" in parts:
         return [get_event(url)]
 
-    # League URL
-    if "leagues" in parts:
+    # League url:
+    series_id = get_series_id_from_url(url)
 
-        # extract league abbreviation (e.g. epl)
-        league_index = parts.index("leagues")
-        league_slug = parts[league_index + 1]
+    print(f"Series ID: {series_id}")
 
-        # get all sports/leagues from Polymarket
-        response = requests.get(
-            f"{GAMMA_API}/sports",
-            timeout=20
-        )
+    # Retrieve all active events in this league
+    open_response = requests.get(
+        f"{GAMMA_API}/events",
+        params={
+            "series_id": series_id,
+            "active": "true",
+            "closed": "false",
+             "limit": 500
+        },
+        timeout=20
+    )
 
-        response.raise_for_status()
+    open_response.raise_for_status()
 
-        sports = response.json()
+    return open_response.json()
 
-        # Find the league matching our URL
-        league = next((sport for sport in sports
-                if sport.get("sport", "").lower() == league_slug.lower()), None)
+def get_closed_events_from_url(url):
+    """
+    Similar to above, but retrieve CLOSED/COMPLETED events from a url
+    """
+    parts = get_parts(url)
 
-        if league is None:
-            raise ValueError(f"Could not find league: {league_slug}")
+    # Individual event url:
+    if "event" in parts:
+        event = get_event(url)
+        if event.get("closed") is True:
+            return [event]
+        return []
+    
+    # League url:
+    series_id = get_series_id_from_url(url)
 
-        # Extract its series ID
-        series_id = league.get("series")
-
-        if not series_id:
-            raise ValueError(f"No series ID found for {league_slug}")
-
-        print(f"Found league: {league_slug}")
-        print(f"Series ID: {series_id}")
-
-        # Retrieve all active events in this league
-        response = requests.get(
-            f"{GAMMA_API}/events",
-            params={
-                "series_id": series_id,
-                "active": "true",
-                "closed": "false",
-                "limit": 500
-            },
-            timeout=20
-        )
-
-        response.raise_for_status()
-
-        return response.json()
-
-    raise ValueError("Unsupported Polymarket URL.")
+    closed_response = requests.get(
+        f"{GAMMA_API}/events",
+        params={
+            "series_id": series_id,
+            "active": "false",
+            "closed": "true",
+            "limit": 500
+        },
+        timeout=20
+    )
+    
+    closed_response.raise_for_status()
+    
+    return closed_response.json()
+    
 
 def parse_json_field(value):
     """

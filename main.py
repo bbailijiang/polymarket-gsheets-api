@@ -26,7 +26,7 @@ def main():
             recent_events = gsheets_config.get_recent_events(worksheet)
             
             # Get the events for this league
-            events = polymarket_config.get_events_from_url(url)
+            events = polymarket_config.get_open_events_from_url(url)
 
             all_rows = []
 
