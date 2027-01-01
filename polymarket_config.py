@@ -303,7 +303,7 @@ def get_match_result(event):
                 continue
 
             # A resolved YES outcome should have a price of 1.
-            if float(outcome_price) != 1:
+            if float(outcome_price) != 1.0:
                 continue
 
             if "draw" in question:

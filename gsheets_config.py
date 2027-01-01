@@ -83,3 +83,30 @@ def write_to_sheet(rows, worksheet_name):
 
     print(f"Added {len(values)} rows to {worksheet_name}.")
 
+def update_match_result(worksheet, match_name, result, x=30):
+    """
+    Find a match in the last 30 rows and update outcome if column B is empty.
+    """
+    all_data_values = worksheet.get_all_values()[1:]
+    start_index = max(0, len(all_data_values) - x)
+
+    for i in range(start_index, len(all_data_values)):
+        row = all_data_values[i]
+        match = row[0].strip().lower()
+
+        # if col B already has something in it
+        if match == match_name.strip().lower():
+            existing_result = row[1].strip() if len(row) > 1 else ""
+            if existing_result:
+                print(f"Result already entered: {match_name}")
+                return False
+
+        # else
+        sheet_row = i + 2
+
+        worksheet.update(range_name=f"B{sheet_row}", values=[[result]])
+
+        print(f"Updated result: {match_name} -> {result}")
+        return True
+
+    return False
