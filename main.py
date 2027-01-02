@@ -24,23 +24,50 @@ def main():
             worksheet = gsheets_config.connect_to_sheet(worksheet_name)
             gsheets_config.setup_header(worksheet)
             recent_events = gsheets_config.get_recent_events(worksheet)
+            recent_rows = gsheets_config.get_recent_rows(worksheet)
 
-            # (1) UPDATE COMPLETED GAMES
+            # (1) UPDATE COMPLETED GAMES - FIX, NOT WORKING RIGHT NOW
 
             print("Checking completed games...")
                         
             closed_events = polymarket_config.get_closed_events_from_url(url)
 
-            for row in recent_events:
+            # ------------------- DEBUG section -------------------
+
+            print("\nSearching closed events for Tottenham or Brighton...")
+
+            for event in closed_events:
+                title = event.get("title", "").lower()
+
+                if "tottenham" in title or "brighton" in title:
+                    print(f"Found: {event.get('title')}")
+
+            # --------------------------------------------------
+
+            # print(f"Number of closed events found: {len(closed_events)}")
+
+            for row in recent_rows:
                 match_name = row[0]
                 if len(row) > 1 and row[1].strip():
                     continue
 
                 for event in closed_events:
-                    print(f'Closed event: {event.get("title", "").strip().lower()}')
+                    # print(event.get("title"))
+
+                    event_title = event.get("title", "").strip().lower()
+                    
+                    # print(f"Checking spreadsheet match: {match_name}")
+                    # print(f"Against Polymarket event: {event_title}")
+
+                    # print(f"Sheet title: {repr(match_name)}")
+                    # print(f"API title:   {repr(event.get('title', ''))}")
+
                     if event.get("title", "").strip().lower() == match_name.strip().lower():
 
                         result = polymarket_config.get_match_result(event)
+
+                        # print(f"Match: {match_name}")
+                        # print(f"Detected result: {result}")
 
                         if result is not None:
                             gsheets_config.update_match_result(
@@ -63,10 +90,10 @@ def main():
                 event_title = event.get("title", "Unknown event")
 
                 if event_title.strip().lower() in recent_events:
-                    print(f"Already imported: {event_title}")
+                    # print(f"Already imported: {event_title}")
                     continue
 
-                print(f"New game found: {event_title}") # only if it didn't already exist
+                # print(f"New game found: {event_title}") # only if it didn't already exist
 
                 rows = polymarket_config.get_polymarket_data(event)
                 league_rows.extend(rows)

@@ -253,7 +253,7 @@ def get_polymarket_data(event):
                 away_price = (price + 0.01) * 100
 
     if (home_price is None or draw_price is None or away_price is None):
-        print(f"Skipping non-moneyline event: {event_title}")
+        # print(f"Skipping non-moneyline event: {event_title}")
         return []
 
     return [{

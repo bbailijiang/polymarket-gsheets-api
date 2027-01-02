@@ -3,9 +3,11 @@ This is a little API I built to import data from Polymarket onto a Google Spread
 
 This is also the first API that I ever have built, taking about a week to learn. 
 
-Potential things to optimize/implement in the future:
+Potential things to fix/optimize/implement/fix in the future:
 
-    - Let the API automatically input wins/draws/losses outcomes in the manual input section so I don't have to.
+    - Let the API automatically input wins/draws/losses outcomes in the manual input section so I don't have to. (* Currently in progress *)
+
+    - Normalize team names into a standard format (eg. Tottenham Hotspur FC --> Tottenham) using a dict, currently needed for above bullet point.
     
     - Preinput dates and times and let the API run autonomously at those times in case I forget to.
 

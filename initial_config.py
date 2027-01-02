@@ -3,12 +3,12 @@ GOOGLE_CREDENTIALS_FILE = "service_account.json"
 
 # Put one or more Polymarket event URLs here.
 POLYMARKET_EVENTS = [
-    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games",
-    "https://polymarket.com/sports/soccer/sidebar/leagues/bun/games", 
-    "https://polymarket.com/sports/soccer/sidebar/leagues/lal/games",
-    "https://polymarket.com/sports/soccer/sidebar/leagues/sea/games",
-    "https://polymarket.com/sports/soccer/sidebar/leagues/fl1/games",
-    "https://polymarket.com/sports/soccer/sidebar/leagues/ucl/games"
+    "https://polymarket.com/sports/soccer/sidebar/leagues/epl/games"
+    # "https://polymarket.com/sports/soccer/sidebar/leagues/bun/games", 
+    # "https://polymarket.com/sports/soccer/sidebar/leagues/lal/games",
+    # "https://polymarket.com/sports/soccer/sidebar/leagues/sea/games",
+    # "https://polymarket.com/sports/soccer/sidebar/leagues/fl1/games",
+    # "https://polymarket.com/sports/soccer/sidebar/leagues/ucl/games"
     
     # add more urls later, like europa league, etc.
 ]

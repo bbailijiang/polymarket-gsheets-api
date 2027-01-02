@@ -39,10 +39,11 @@ def setup_header(worksheet):
             "Away win cost" 
         ])
 
-def get_recent_events(worksheet, x=50):
+def get_recent_events(worksheet, x=60):
     """
-    Get the last x nonempty rows of the tab.
-    Used to avoid importing the same game if we already have.
+    Get the last x games of the tab.
+    Returns list of STRINGS.
+    Used to avoid IMPORTING the same game if we already have.
     """
     first_col = worksheet.col_values(1)
 
@@ -55,6 +56,19 @@ def get_recent_events(worksheet, x=50):
         for event in last_events
         if event.strip()
     }
+
+def get_recent_rows(worksheet, x=60):
+    """
+    Same as get_recent_events, but for actual rows
+    Returns ROWS
+    Used for checking and UPDATING results
+    """
+    all_rows = worksheet.get_all_values()
+
+    data_rows = all_rows[4:]
+
+    return data_rows[-x:]
+
 
 def write_to_sheet(rows, worksheet_name):
     """
@@ -83,7 +97,7 @@ def write_to_sheet(rows, worksheet_name):
 
     print(f"Added {len(values)} rows to {worksheet_name}.")
 
-def update_match_result(worksheet, match_name, result, x=30):
+def update_match_result(worksheet, match_name, result, x=60):
     """
     Find a match in the last 30 rows and update outcome if column B is empty.
     """
@@ -92,21 +106,28 @@ def update_match_result(worksheet, match_name, result, x=30):
 
     for i in range(start_index, len(all_data_values)):
         row = all_data_values[i]
+
+        if not row:
+            continue
+
         match = row[0].strip().lower()
 
-        # if col B already has something in it
+        # if the names match
         if match == match_name.strip().lower():
             existing_result = row[1].strip() if len(row) > 1 else ""
+
+            # if col B already has something in it
             if existing_result:
                 print(f"Result already entered: {match_name}")
                 return False
 
-        # else
-        sheet_row = i + 2
+            # else
+            sheet_row = i + 2
+            worksheet.update(range_name=f"B{sheet_row}", values=[[result]])
 
-        worksheet.update(range_name=f"B{sheet_row}", values=[[result]])
-
-        print(f"Updated result: {match_name} -> {result}")
-        return True
-
+            print(f"Updated result: {match_name} -> {result}")
+            return True
+        
+    print(f"Couldn't find match in spreadsheet: {match_name}")
     return False
+
